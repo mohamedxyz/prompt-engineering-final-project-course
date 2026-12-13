@@ -10,10 +10,11 @@ How to run (Google Colab)
   1. Open Project_Notebook.ipynb in Google Colab.
   2. Runtime > Change runtime type > T4 GPU (optional; CPU works but is slower).
   3. Runtime > Run all.
-     - The PDF is downloaded automatically from osha.gov into Source_Document/.
-       If that fails, the notebook asks you to upload the PDF.
+     - The notebook tries to download the PDF from osha.gov. In Colab the site blocks this
+       (error 403), so it asks you to upload Source_Document/OSHA3404_Laboratory_Safety_Guidance.pdf.
      - All models are free and open (downloaded from Hugging Face). NO API KEY IS NEEDED.
-  4. Read answers 1-4 in section 13, fill MANUAL_LABELS in section 14, re-run sections 14-15.
+  4. MANUAL_LABELS in section 14 already holds our labels for answers 1-4. If your answers differ,
+     read them in section 13, update the labels and re-run sections 14-15.
 
 Components
   Text extraction : pypdf
@@ -26,10 +27,14 @@ Components
 Folder
   Project_Notebook.ipynb          complete source code
   Project_Notebook_output.ipynb   the same notebook with the real Colab run's output
-  Source_Document/                the OSHA 3404 PDF (created when the notebook runs)
+  Source_Document/                the OSHA 3404 PDF
   Architecture_Diagram.png        system architecture
-  Screenshots/                    screenshots of the working system
+  Screenshots/                    screenshots and output of the working system (see its README)
   results/                        chunks.json, run_log.jsonl, test_results*.{json,csv} (generated)
   Final_Project_Report.docx       12-page report + Appendix A (full test answers and retrieved chunks)
   Presentation.pptx               15-slide presentation with animations (speaker notes included)
-  images/                         figures used in the report and slides
+  images/                         figures and logos used in the report and slides
+
+Results (real Colab run)
+  Retrieval accuracy 4/4 = 100% | answers: 2 correct, 2 partially correct, 0 incorrect
+  Refusals: 1 of 2 | tool calls: 2 of 2 passed every check
