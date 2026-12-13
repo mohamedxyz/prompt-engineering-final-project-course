@@ -1,5 +1,5 @@
-LABORATORY SAFETY ASSISTANT - Week 14 Final AI Project (Prompt Engineering LAB)
-==============================================================================
+LABSAFE: LABORATORY SAFETY ASSISTANT - Week 14 Final AI Project (Prompt Engineering LAB)
+========================================================================================
 
 What it is
   A Python RAG application that answers questions about the OSHA "Laboratory Safety
